@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 
 export function HeroTextAnimation() {
-    const title = "FRONTEND DEVELOPER";
+    const title = "DEVELOPER";
     const subtitle = "PIYUSH DAHIWADKAR";
 
     const container = {
@@ -55,7 +55,7 @@ export function HeroTextAnimation() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5, duration: 1, type: "spring", stiffness: 100 }}
-                className="flex  gap-6 "
+                className="flex  gap-6 px-2"
             >
 
                 <h2 className="text-xl sm:text-3xl text-white font-bold tracking-[0.3em] uppercase">
@@ -68,7 +68,7 @@ export function HeroTextAnimation() {
                 initial={{ opacity: 0, scale: 0.5 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 1, duration: 0.5, type: "spring" }}
-                className="  py-2 rounded-lg    text-sm font-bold text-white tracking-widest uppercase "
+                className="px-2   rounded-lg    text-sm font-bold text-white tracking-widest uppercase "
             >
                 Interactive Portfolio
             </motion.div>

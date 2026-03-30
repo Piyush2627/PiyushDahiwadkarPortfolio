@@ -11,10 +11,10 @@ function App() {
                 toastOptions={{
                     style: {
                         borderRadius: '999px',
-                        background: '#0f172a',
-                        color: '#fff',
+                        background: 'white',
+                        color: '#000',
                         fontWeight: 'bold',
-                        padding: '12px 24px',
+                        padding: '8px 8px',
                         boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
                     },
                 }}
