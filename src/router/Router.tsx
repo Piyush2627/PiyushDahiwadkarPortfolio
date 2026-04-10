@@ -1,15 +1,15 @@
-import { createBrowserRouter } from 'react-router-dom';
-import Home from '../pages/Home';
-import Draw from '../pages/Draw';
+import { createBrowserRouter } from "react-router-dom";
+import Home from "../pages/Home";
+import Draw from "../pages/Draw";
 
 // Using a standard browser router for the application
 export const router = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: <Home />,
   },
   {
-    path: '/draw',
+    path: "/draw",
     element: <Draw />,
   },
 ]);

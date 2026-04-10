@@ -1,11 +1,16 @@
-import React, { useRef, useState } from 'react';
-import { MotionValue } from 'framer-motion';
+import React, { useRef, useState } from "react";
+import { MotionValue } from "framer-motion";
 
 export type Point = { x: number; y: number };
-export type Stroke = { id: string; points: Point[]; color: string; width: number };
+export type Stroke = {
+  id: string;
+  points: Point[];
+  color: string;
+  width: number;
+};
 
 interface DrawingLayerProps {
-  mode: 'drag' | 'draw';
+  mode: "drag" | "draw";
   strokes: Stroke[];
   setStrokes: React.Dispatch<React.SetStateAction<Stroke[]>>;
   x: MotionValue<number>;
@@ -14,7 +19,15 @@ interface DrawingLayerProps {
   color: string;
 }
 
-export function DrawingLayer({ mode, strokes, setStrokes, x, y, scale, color }: DrawingLayerProps) {
+export function DrawingLayer({
+  mode,
+  strokes,
+  setStrokes,
+  x,
+  y,
+  scale,
+  color,
+}: DrawingLayerProps) {
   const [currentStroke, setCurrentStroke] = useState<Stroke | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 
@@ -26,7 +39,7 @@ export function DrawingLayer({ mode, strokes, setStrokes, x, y, scale, color }: 
   };
 
   const onPointerDown = (e: React.PointerEvent) => {
-    if (mode !== 'draw') return;
+    if (mode !== "draw") return;
     const pt = getPoint(e);
     setCurrentStroke({
       id: Date.now().toString(),
@@ -37,7 +50,7 @@ export function DrawingLayer({ mode, strokes, setStrokes, x, y, scale, color }: 
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
-    if (mode !== 'draw' || !currentStroke) return;
+    if (mode !== "draw" || !currentStroke) return;
     const pt = getPoint(e);
     setCurrentStroke((prev) => {
       if (!prev) return prev;
@@ -46,24 +59,26 @@ export function DrawingLayer({ mode, strokes, setStrokes, x, y, scale, color }: 
   };
 
   const onPointerUp = () => {
-    if (mode !== 'draw' || !currentStroke) return;
+    if (mode !== "draw" || !currentStroke) return;
     setStrokes((prev) => [...prev, currentStroke]);
     setCurrentStroke(null);
   };
 
   const toPathData = (points: Point[]) => {
-    if (points.length === 0) return '';
+    if (points.length === 0) return "";
     // A simple SVG polyline calculation! For a production app we'd use curve fitting (perfect-freehand).
-    return points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+    return points
+      .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
+      .join(" ");
   };
 
   return (
     <svg
       ref={svgRef}
-      className="absolute inset-0 w-full h-full touch-none"
+      className="absolute inset-0 h-full w-full touch-none"
       style={{
-        pointerEvents: mode === 'draw' ? 'auto' : 'none',
-        overflow: 'visible',
+        pointerEvents: mode === "draw" ? "auto" : "none",
+        overflow: "visible",
       }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
