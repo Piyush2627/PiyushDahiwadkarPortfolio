@@ -17,6 +17,7 @@ import RightArrow from "../assets/Images/right_arrow.png";
 import DevLaptop from "../assets/Images/dev_laptop_coding.png";
 import DevCoffee from "../assets/Images/dev_coffee_book.png";
 import DevServer from "../assets/Images/dev_server_keyboard.png";
+import ResumePDF from "../assets/Docs/Piyush Dahiwadkar Resume.pdf";
 import { HeroTextAnimation } from "../components/HeroTextAnimation";
 import myGif from "../assets/Images/ezgif-7379c212f2e59c26.gif";
 import myGif2 from "../assets/Images/ezgif.com-animated-gif-maker.gif";
@@ -176,10 +177,9 @@ function Home() {
                 {/* Download CV Icon Animation Showcase */}
                 <Node initialX={850} initialY={550} zIndex={10}>
                     <HoverLabel label="Download CV">
-                        <div className="absolute -top-6 left-8 md:left-16 inline-flex rotate-[-2deg] items-center   rounded-full border-4 border-white bg-purple-100  text-sm font-extrabold tracking-widest text-purple-600 shadow-sm transition-transform hover:rotate-1 hover:scale-105 dark:border-gray-700 dark:bg-purple-900/60 dark:text-purple-300">
+                        <a href={ResumePDF} download="Piyush_Dahiwadkar_Resume.pdf" className="absolute -top-6 left-8 md:left-16 inline-flex rotate-[-2deg] items-center   rounded-full border-4 border-white bg-purple-100  text-sm font-extrabold tracking-widest text-purple-600 shadow-sm transition-transform hover:rotate-1 hover:scale-105 dark:border-gray-700 dark:bg-purple-900/60 dark:text-purple-300">
                             <IconAnimation icon={FileCodeCorner} StrockWidth={2} className="w-24 h-24 " fastIconClassName="text-blue-500" iconClassName="text-blue-500" slowIconClassName="text-blue-800" />
-
-                        </div>
+                        </a>
                     </HoverLabel>
                 </Node>
 

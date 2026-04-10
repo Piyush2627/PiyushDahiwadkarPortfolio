@@ -8,10 +8,6 @@ export function useDarkMode() {
       if (item !== null) {
         return JSON.parse(item);
       }
-      // Fallback to system preference
-      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        return true;
-      }
     } catch (error) {
       console.error(error);
     }
